@@ -1,5 +1,7 @@
 # Payload CMS .NET SDK
 
+> **Beta:** This SDK is published for testing, and its API may change between versions. Please report problems and feedback in [GitHub issues](https://github.com/eddo81/PayloadCMS.DotNet.SDK/issues). This library is not affiliated with the official Payload CMS project.
+
 A lightweight, type-safe .NET SDK for interacting with the [Payload CMS](https://payloadcms.com/) REST API. This library handles HTTP communication, authentication, query construction, and response parsing. Requires .NET 10.0 or later. 
 
 ## Features
@@ -12,7 +14,7 @@ A lightweight, type-safe .NET SDK for interacting with the [Payload CMS](https:/
 ## Installation
 
 ```bash
-dotnet add package PayloadCMS.DotNet.SDK
+dotnet add package PayloadCMS.DotNet.SDK --prerelease
 ```
 
 ## Usage

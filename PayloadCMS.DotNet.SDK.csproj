@@ -9,10 +9,10 @@
     <!-- Package identity — update when the library is renamed -->
     <AssemblyName>PayloadCMS.DotNet.SDK</AssemblyName>
     <PackageId>PayloadCMS.DotNet.SDK</PackageId>
-    <Version>0.1.0-preview.77</Version>
+    <Version>0.1.0-beta.1</Version>
     <Authors>eddo81</Authors>
     <Copyright>Copyright © 2026 eddo81</Copyright>
-    <Description>A typed .NET REST client for the Payload CMS API.</Description>
+    <Description>Beta: a typed .NET REST client for the Payload CMS API. Published for testing and feedback.</Description>
     <PackageTags>payloadcms;cms;rest;api;http</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/eddo81/PayloadCMS.DotNet.SDK</RepositoryUrl>
