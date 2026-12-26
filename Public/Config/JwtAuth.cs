@@ -1,0 +1,25 @@
+using PayloadCMS.DotNet.SDK.Internal.Contracts;
+
+namespace PayloadCMS.DotNet.SDK.Public.Config;
+
+/// <summary>
+/// Authenticates with a Payload CMS JWT.
+/// <para>Sets the <c>Authorization</c> header to: <c>Bearer {token}</c></para>
+/// </summary>
+/// <seealso href="https://payloadcms.com/docs/authentication/token-data"/>
+public class JwtAuth : IAuthCredential
+{
+    private readonly string _token;
+
+    /// <param name="token">The JWT bearer token.</param>
+    public JwtAuth(string token)
+    {
+        _token = token;
+    }
+
+    /// <inheritdoc/>
+    public void Apply(Dictionary<string, string> headers)
+    {
+        headers["Authorization"] = $"Bearer {_token}";
+    }
+}

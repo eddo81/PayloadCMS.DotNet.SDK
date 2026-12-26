@@ -1,0 +1,51 @@
+using System.Text.Json.Nodes;
+using PayloadCMS.DotNet.SDK.Internal.Extensions;
+
+namespace PayloadCMS.DotNet.SDK.Public.Models.Collection;
+
+/// <summary>
+/// Represents a Payload CMS document.
+/// <para>The <c>Json</c> field retains the document's full raw JSON so
+/// user-defined fields remain accessible without the
+/// DTO modeling every possible schema.</para>
+/// </summary>
+public sealed class DocumentDTO
+{
+    /// <summary>The document's full raw JSON.</summary>
+    public Dictionary<string, object?> Json { get; set; } = new();
+    /// <summary>The document ID.</summary>
+    public string Id { get; set; } = "";
+    /// <summary>The UTC timestamp the document was created, if present.</summary>
+    public DateTime? CreatedAt { get; set; } = null;
+    /// <summary>The UTC timestamp the document was last updated, if present.</summary>
+    public DateTime? UpdatedAt { get; set; } = null;
+
+    /// <summary>
+    /// Maps a plain JSON object into a <see cref="DocumentDTO"/>.
+    /// </summary>
+    /// <param name="json">The raw JSON from a Payload CMS endpoint.</param>
+    /// <returns>A populated instance.</returns>
+    internal static DocumentDTO FromJson(JsonObject json)
+    {
+        var dto = new DocumentDTO();
+
+        dto.Json = json.ToDictionary();
+
+        if (json.ContainsKey("id") && json["id"].TryConvertId() is string idValue)
+        {
+            dto.Id = idValue;
+        }
+
+        if (json.ContainsKey("createdAt"))
+        {
+            dto.CreatedAt = json["createdAt"].TryConvertDate();
+        }
+
+        if (json.ContainsKey("updatedAt"))
+        {
+            dto.UpdatedAt = json["updatedAt"].TryConvertDate();
+        }
+
+        return dto;
+    }
+}

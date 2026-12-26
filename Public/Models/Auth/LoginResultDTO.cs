@@ -1,0 +1,52 @@
+using System.Text.Json.Nodes;
+using PayloadCMS.DotNet.SDK.Internal.Extensions;
+using PayloadCMS.DotNet.SDK.Public.Models.Collection;
+
+namespace PayloadCMS.DotNet.SDK.Public.Models.Auth;
+
+/// <summary>
+/// Represents the response from a Payload CMS <c>login</c> endpoint.
+/// </summary>
+public sealed class LoginResultDTO
+{
+    /// <summary>The JWT token issued on login.</summary>
+    public string Token { get; set; } = "";
+    /// <summary>The token expiration as a Unix timestamp, in seconds.</summary>
+    public long Exp { get; set; } = 0;
+    /// <summary>The authenticated user document.</summary>
+    public DocumentDTO User { get; set; } = new();
+    /// <summary>The message returned by the endpoint.</summary>
+    public string Message { get; set; } = "";
+
+    /// <summary>
+    /// Maps a plain JSON object into a <see cref="LoginResultDTO"/>.
+    /// </summary>
+    /// <param name="json">The raw JSON from a Payload CMS <c>login</c> endpoint.</param>
+    /// <returns>A populated instance.</returns>
+    internal static LoginResultDTO FromJson(JsonObject json)
+    {
+        var dto = new LoginResultDTO();
+
+        if (json.ContainsKey("token") && json["token"].TryConvertString() is string tokenValue)
+        {
+            dto.Token = tokenValue;
+        }
+
+        if (json.ContainsKey("exp"))
+        {
+            dto.Exp = json["exp"].TryConvertLong() ?? dto.Exp;
+        }
+
+        if (json.ContainsKey("user") && json["user"] is JsonObject userObject)
+        {
+            dto.User = DocumentDTO.FromJson(userObject);
+        }
+
+        if (json.ContainsKey("message") && json["message"].TryConvertString() is string messageValue)
+        {
+            dto.Message = messageValue;
+        }
+
+        return dto;
+    }
+}
