@@ -140,6 +140,8 @@ Task<TotalDocsDTO> Count(string slug, QueryBuilder? query = null, Dictionary<str
 
 #### Example
 ```csharp
+using PayloadCMS.DotNet.SDK.Public.Models.Collection;
+
 TotalDocsDTO result = await sdk.Count("posts");
 
 // result.TotalDocs — 42
@@ -169,13 +171,13 @@ using PayloadCMS.DotNet.SDK.Public.Models.Collection;
 var data = new Dictionary<string, object?>
 {
     ["title"] = "Hello World",
-    ["content"] = "My first post.",
+    ["summary"] = "My first post.",
 };
 
 DocumentDTO document = await sdk.Create("posts", data);
 
 // document.Id   — "abc123"
-// document.Json — Dictionary containing id, title, content, etc.
+// document.Json — Dictionary containing id, title, summary, etc.
 ```
 
 #### File Uploads
@@ -596,6 +598,8 @@ On a header name they share, later sources replace earlier ones, matched case-in
 
 #### Example
 ```csharp
+using PayloadCMS.DotNet.SDK.Public.Models.Collection;
+
 sdk.SetHeaders(new Dictionary<string, string> { ["X-Tenant"] = "acme" });
 
 // One request for another tenant, as another user; the next request is back to the defaults.
@@ -1579,9 +1583,9 @@ using System.Text.Json.Serialization;
 
 public class BlogPost
 {
-    public string? Id { get; set; }
+    public string? Id { get; set; } // int if your CMS uses number ids
     public string? Title { get; set; }
-    public string? Content { get; set; }
+    public string? Summary { get; set; }
     public DateTime? CreatedAt { get; set; }
     [JsonPropertyName("publishedAt")]
     public DateTime? PublicationDate { get; set; }
