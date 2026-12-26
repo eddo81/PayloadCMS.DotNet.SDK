@@ -10,8 +10,8 @@
     <AssemblyName>PayloadCMS.DotNet.SDK</AssemblyName>
     <PackageId>PayloadCMS.DotNet.SDK</PackageId>
     <Version>0.1.0-beta.1</Version>
-    <Authors>eddo81</Authors>
-    <Copyright>Copyright © 2026 eddo81</Copyright>
+    <Authors>Eduardo Jönnerstig</Authors>
+    <Copyright>Copyright © 2026 Eduardo Jönnerstig</Copyright>
     <Description>Beta: a typed .NET REST client for the Payload CMS API. Published for testing and feedback.</Description>
     <PackageTags>payloadcms;cms;rest;api;http</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
